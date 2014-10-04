@@ -28,7 +28,7 @@ libpff-<version>
 ```
 
 ## Git
-To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize and libtoolize.
+To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize, libtoolize and pkg-config.
 
 To download and prepare the source for building run:
 ```
@@ -119,6 +119,7 @@ If you want to use Cygwin to build libpff make sure to have the following packag
 * libiconv
 * libtool
 * make
+* pkg-config
 * zlib-devel (optional but required for compressed image support)
 
 
