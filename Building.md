@@ -30,12 +30,6 @@ libpff-<version>
 ## Git
 To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize, libtoolize and pkg-config.
 
-Note that on Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
-Install the following packages:
-```
-sudo port install autoconf automake gettext libtool pkgconfig
-```
-
 To download and prepare the source for building run:
 ```
 git clone https://github.com/libyal/libpff.git
@@ -45,6 +39,13 @@ cd libpff/
 ```
 
 **Note that the source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".**
+
+### Mac OS X
+On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
+Install the following packages:
+```
+sudo port install autoconf automake gettext libtool pkgconfig
+```
 
 # Using GNU Compiler Collection (GCC)
 
@@ -146,8 +147,7 @@ Make sure you use define LIBPFF_DLL_IMPORT before including <libpff.h>.
 
 ## Mac OS X
 ### Universal binary
-With XCode you can build a Mac OS X universal binary to run on multiple architectures.
-The supported architectures and exact command differs per version of Mac OS X.
+With XCode you can build a Mac OS X universal binary to run on multiple architectures. The supported architectures and exact command differs per version of Mac OS X.
 
 #### Mac OS X 10.4
 E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
@@ -178,6 +178,9 @@ LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/Ma
 make
 make install
 ```
+
+### libtoolize
+If you find that libtoolize is missing use glibtoolize instead.
 
 ### Python-bindings
 Mac OS X comes with multiple platform specific build Python versions. If you install a different version of Python on Mac OS X make sure that when building and running the Python-bindings you're using the correct version otherwise it will likely result in one of the following errors:
