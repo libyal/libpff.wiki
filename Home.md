@@ -36,4 +36,5 @@ Planned:
 For more information see:
 * [How to build from source](https://github.com/libyal/libpff/wiki/Building)
 * [Downloads](https://googledrive.com/host/0B3fBvzttpiiScU9qcG5ScEZKZE0/)
+* [Documentation](https://googledrive.com/host/0B3fBvzttpiiScU9qcG5ScEZKZE0/)
 

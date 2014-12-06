@@ -28,7 +28,19 @@ libpff-<version>
 ```
 
 ## Git
-To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize, libtoolize and pkg-config.
+**Note that the git repository holds the development version of the source code.**
+
+**If you are not developing it is recommended that you download a source package instead.**
+
+To retrieve the source from the git repository make sure to install:
+* git
+* aclocal
+* autoconf
+* automake
+* autopoint or gettextize
+* libtoolize
+* pkg-config
+
 
 To download and prepare the source for building run:
 ```
@@ -38,7 +50,7 @@ cd libpff/
 ./autogen.sh
 ```
 
-**Note that the source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".**
+The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
 
 ### Mac OS X
 On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
@@ -143,7 +155,11 @@ pfftools/.libs/pffinfo.exe
 
 ### Using the DLL
 Make sure you use define LIBPFF_DLL_IMPORT before including <libpff.h>.
-* **TODO describe dependencies**
+
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* cygwin1.dll
+* cyggcc_s-1.dll
+* cygz.dll
 
 ## Mac OS X
 ### Universal binary
@@ -315,7 +331,8 @@ make
 ## Using the DLL
 Make sure you use define LIBPFF_DLL_IMPORT before including <libpff.h>.
 
-* **TODO describe dependencies**
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* libgcc_s_dw2-1.dll (or equivalent)
 
 ## Troubleshooting
 While running make I get an error similar to the following:
@@ -412,12 +429,13 @@ msbuild msvscpp\libpff.sln /p:Configuration=Release;Platform=Win32
 
 ## Using the DLL
 Make sure you use define LIBPFF_DLL_IMPORT before including <libpff.h>.
+
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* the Microsoft Visual C++ Run-Time DLL (part of the Visual C++ Redistributable package)
 libpff.dll is dependent on:
 * zlib.dll
 
 These DLLs can be found in the same directory as libpff.dll.
-
-On other systems than the build system you'll also need to install the Visual Studio Redistributable package for the DLL to run.
 
 ## 64-bit with Microsoft Visual Studio express
 To build a 64-bit version of libpff with Microsoft Visual Studio
