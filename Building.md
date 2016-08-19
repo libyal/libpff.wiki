@@ -1,23 +1,29 @@
+# Read first
+GitHub will offer you the download options "Source code (zip)" and "Source code (tar.gz)". These are copies of the source, as-is, in the git repository and not suited for distribution. Instead it is highly recommend to use the provided [source distribution package](Building#source-distribution-package), which contains all the necessary dependencies.
+
 # Introduction
 The libpff source code can be build with different compilers:
-* Using GNU Compiler Collection (GCC)
-  * Using Cygwin
-* Using Minimalist GNU for Windows (MinGW)
-* Using Microsoft Visual Studio
+
+* [Using GNU Compiler Collection (GCC)](Building#using-gnu-compiler-collection-gcc)
+  * [Using Cygwin](Building#cygwin)
+* [Using Minimalist GNU for Windows (MinGW)](Building#using-minimalist-gnu-for-windows-mingw)
+* [Using Microsoft Visual Studio](Building#using-microsoft-visual-studio)
 
 Or directly packaged with different package managers:
-* Using Debian package tools (DEB)
-* Using RedHat package tools (RPM)
-* Using Mac OS X pkgbuild
+
+* [Using Debian package tools (DEB)](Building#using-debian-package-tools-deb)
+* [Using RedHat package tools (RPM)](Building#using-redhat-package-tools-rpm)
+* [Using Mac OS X pkgbuild](Building#using-mac-os-x-pkgbuild)
+* [Using setup.py](Building#using-setuppy)
 
 # Getting the source
-## Source package
-To retrieve the source package go to the [downloads](https://googledrive.com/host/0B3fBvzttpiiScU9qcG5ScEZKZE0/) page and download the file named:
+## Source distribution package
+To retrieve the source distribution package go to the [downloads](https://github.com/libyal/libpff/releases) page and download the file named:
 ```
 libpff-alpha-<version>.tar.gz
 ```
 
-To extract the source package run:
+To extract the source distribution package run:
 ```
 tar xfv libpff-alpha-<version>.tar.gz
 ```
@@ -30,9 +36,10 @@ libpff-<version>
 ## Git
 **Note that the git repository holds the development version of the source code.**
 
-**If you are not developing it is recommended that you download a source package instead.**
+**If you are not developing it is recommended that you download a source distribution package instead.**
 
 To retrieve the source from the git repository make sure to install:
+
 * git
 * aclocal
 * autoconf
@@ -59,9 +66,21 @@ Install the following packages:
 sudo port install autoconf automake gettext libtool pkgconfig
 ```
 
+### Microsoft Visual Studio
+Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'll need to use the Windows PowerShell scripts instead:
+```
+git clone https://github.com/libyal/libpff.git
+cd libpff\
+.\synclibs.ps1
+.\autogen.ps1
+```
+
+Check "appveyor.yml" to make sure there are additional PowerShell scripts you need to run.
+
 # Using GNU Compiler Collection (GCC)
 
 Before you build the libpff source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.
+
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
 * On a Mac OS X system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
 
@@ -107,6 +126,7 @@ To make a static library add --enable-shared=no to configure, .e.g:
 
 ## Static executables
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
+
 * glibc
 * zlib (for compressed image support)
 
@@ -120,6 +140,7 @@ To make static executables add --enable-static-executables=yes to configure, .e.
 To compile the Python-bindings you'll need the Python development files.
 
 Make sure that on:
+
 * a Linux machine, you have python-dev (Debian-based) or python-devel (RedHat-based) installed.
 * a Mac OS X machine, XCode if you're using a different Python source tree see Mac OS X notes below.
 
@@ -130,6 +151,7 @@ Adding --enable-python when running ./configure will enable the Python-bindings 
 
 ## Cygwin
 If you want to use Cygwin to build libpff make sure to have the following packages installed:
+
 * autoconf
 * automake
 * binutils
@@ -157,6 +179,7 @@ pfftools/.libs/pffinfo.exe
 Make sure you use define LIBPFF_DLL_IMPORT before including <libpff.h>.
 
 To be able to use the DLL on other systems than the build system you'll also need to provide:
+
 * cygwin1.dll
 * cyggcc_s-1.dll
 * cygz.dll
@@ -332,6 +355,7 @@ make
 Make sure you use define LIBPFF_DLL_IMPORT before including <libpff.h>.
 
 To be able to use the DLL on other systems than the build system you'll also need to provide:
+
 * libgcc_s_dw2-1.dll (or equivalent)
 
 ## Troubleshooting
@@ -358,6 +382,7 @@ Note that if you want to build libpff from source checked out of git with Visual
 You can create distribution package by running: "make dist".
 
 To compile libpff using Microsoft Visual Studio you'll need:
+
 * zlib (required for compressed image support)
 
 
@@ -376,8 +401,8 @@ Add the following definitions:
 ```
 
 ## zlib
-Download the latest zlib source package including from the zlib project site: http://www.gzip.org/zlib/.
-Extract the contents of the zlib source package to the directory containing the libpff-```<version>``` directory.
+Download the latest zlib source distribution package including from the zlib project site: http://www.gzip.org/zlib/.
+Extract the contents of the zlib source distribution package to the directory containing the libpff-```<version>``` directory.
 Normally the extracted zlib source directory will have a version number e.g. zlib-1.2.8, to remain version independent rename the directory to zlib.
 
 ## Python-bindings
@@ -444,6 +469,7 @@ express you'll need at least the 2010 version.
 ### Microsoft Visual Studio 2010
 First make sure to enabling 64-bit compilation support on Microsoft Visual
 Studio 2010 express. Since this can be a tedious process, some relevant links:
+
 * http://msdn.microsoft.com/en-us/library/vstudio/9yb4317s(v=vs.100).aspx
 * http://support.microsoft.com/kb/2519277
 
@@ -455,10 +481,10 @@ Configuration manager -> Active solution platform
 ```
 
 Select "```<New>```"
+
 * Type or select the new platform: "x64"
 * Copy settings from: "Win32"
 * Create new project platforms: enabled
-
 
 Additionally for every project change:
 ```
@@ -482,7 +508,7 @@ sh msvscpp/scripts/vs2010_x64.sh
 
 To build libpff using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev python-dev
+sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev python-all-dev python3-all-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -498,6 +524,7 @@ This will create the following files in the parent directory:
 libpff_<version>-1_<arch>.deb
 libpff-dev_<version>-1_<arch>.deb
 libpff-python_<version>-1_<arch>.deb
+libpff-python3_<version>-1_<arch>.deb
 libpff-tools_<version>-1_<arch>.deb
 ```
 
@@ -509,7 +536,7 @@ sudo dpkg -i libpff_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libpff using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build zlib1g-dev python-devel
+yum install rpm-build zlib1g-dev python-devel python3-devel
 ```
 
 To build:
@@ -523,6 +550,7 @@ This will create the following files in the rpmbuild directory:
 ~/rpmbuild/RPMS/<arch>/libpff-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libpff-devel-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libpff-python-<version>-1.<arch>.rpm
+~/rpmbuild/RPMS/<arch>/libpff-python3-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libpff-tools-<version>-1.<arch>.rpm
 ~/rpmbuild/SRPMS/libpff-<version>-1.src.rpm
 ```
@@ -532,12 +560,12 @@ To install, e.g. the library:
 sudo rpm -ivh libpff-<version>-1.<arch>.rpm
 ```
 
-# Mac OS X package
+# Using Mac OS X pkgbuild
 pkgbuild can be used to create a Mac OS X package.
 
 The following instructions show how to build libpff.pkg and libpff.dmg from the command line.
 
-First build libpff with Python-bindings:
+First build libpff:
 ```
 ./configure --prefix=/usr --enable-python --with-pyprefix
 make
@@ -551,7 +579,7 @@ make install DESTDIR=$PWD/tmp
 This will make sure that library paths in the dylib file is set correctly for distribution.
 This is not the case when you use:
 ```
-./configure --prefix=$PWD/tmp
+./configure --prefix=$PWD/tmp --enable-python --with-pyprefix
 ```
 
 You can check the library paths in the dylib by running:
@@ -578,5 +606,18 @@ pkgbuild --root $PWD/tmp --identifier com.github.libyal.libpff --version <versio
 To create a distributable disk image:
 ```
 hdiutil create ../libpff-<version>.dmg -srcfolder ../libpff-<version>.pkg -fs HFS+
+```
+
+# Using setup.py
+setup.py can be used to create a Python-binding only build.
+
+```
+python setup.py build
+sudo python setup.py install
+```
+
+For more details see:
+```
+python setup.py --help
 ```
 
