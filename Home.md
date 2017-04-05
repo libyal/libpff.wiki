@@ -31,9 +31,9 @@ Additional features:
 Also see:
 
 
-* [PFF forensics - analyzing the horrible reference file format](https://googledrive.com/host/0B3fBvzttpiiScU9qcG5ScEZKZE0/PFF%20Forensics%20-%20analyzing%20the%20horrible%20reference%20file%20format.pdf)
-* [PFF forensics - e-mail and appoinment falsification analysis](https://googledrive.com/host/0B3fBvzttpiiScU9qcG5ScEZKZE0/PFF%20forensics%20-%20e-mail%20and%20appoinment%20falsification%20analysis.pdf)
-* [MAPI definitions](https://googledrive.com/host/0B3fBvzttpiiSRlR1QkU5Vk43ZWs/MAPI%20definitions.pdf)
+* [PFF forensics - analyzing the horrible reference file format](https://github.com/libyal/documentation/blob/master/PFF%20Forensics%20-%20analyzing%20the%20horrible%20reference%20file%20format.pdf)
+* [PFF forensics - e-mail and appoinment falsification analysis](https://github.com/libyal/documentation/blob/master/PFF%20forensics%20-%20e-mail%20and%20appoinment%20falsification%20analysis.pdf)
+* [MAPI definitions](https://github.com/libyal/libfmapi/blob/master/documentation/MAPI%20definitions.pdf)
 
 Planned:
 
@@ -45,5 +45,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libpff/wiki/Building)
 * [Downloads](https://github.com/libyal/libpff/releases)
-* [Documentation](https://googledrive.com/host/0B3fBvzttpiiScU9qcG5ScEZKZE0/)
+* [Documentation](https://github.com/libyal/libpff/tree/master/documentation)
 
