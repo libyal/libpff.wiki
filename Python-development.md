@@ -52,37 +52,49 @@ The explicit call to pff_file.close() is not required.
 # Items
 A pypff.item is the base object for the different kind of items stored in the PFF file.
 
+## Get the root folder
+The number of items can be retrieved by either calling the get_number_of_items() function, e.g.
+```
+pff_root_folder = pff_file.get_root_folder()
+```
+
+or reading the root_folder property:
+```
+pff_root_folder = pff_file.root_folder
+```
+
 ## Get number of items
 The number of items can be retrieved by either calling the get_number_of_items() function, e.g.
 ```
-number_of_items = pff_file.get_number_of_items()
+number_of_items = pff_root_folder.get_number_of_items()
 ```
 
 or reading the number_of_items property:
 ```
-number_of_items = pff_file.number_of_items
+number_of_items = pff_root_folder.number_of_items
 ```
 
-The number of recovered items can be obtained by calling the function pff_file.get_number_of_recovered_items() or reading the property pff_file.number_of_recovered_items.
+The number of orphaned items can be obtained by calling the function `pff_file.get_number_of_orphan_items()` or reading the property `pff_file.number_of_orphan_items`.
 
 ## Get an item by index
 An item can be retrieved by index:
 ```
-pff_item = pff_file.get_item(0)
+pff_item = pff_root_folder.get_item(0)
 ```
 
 The function will return the most specific item object type. This will either be pypff.item, pypff.folder, pypff.message. Where pypff.item is the base type for the other types.
 
-A recovered item can be retrieved in the same way by using the function pff_file.get_recovered_item().
+An orphaned item can be retrieved in the same way by using the function `pff_file.get_orphan_item().`
 
-## Iterating over all items
+## Iterating over all items in the root folder
 ```
-for pff_item in pff_file.items:
+pff_root_folder = pff_file.get_root_folder()
+for pff_item in pff_root_folder.items:
     if isinstance(pff_item, pypff.url):
-        print pff_item.location
+        print(pff_item.location)
 ```
 
-The recovered items can iterated by reading the property pff_file.recovered_items.
+The recovered items can iterated by reading the property `pff_file.orphan_items`.
 
 # Also see
 ```
