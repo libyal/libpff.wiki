@@ -13,7 +13,7 @@ Or directly packaged with different package managers:
 
 * [Using Debian package tools (DEB)](Building#using-debian-package-tools-deb)
 * [Using RedHat package tools (RPM)](Building#using-redhat-package-tools-rpm)
-* [Using Mac OS X pkgbuild](Building#using-mac-os-x-pkgbuild)
+* [Using macOS pkgbuild](Building#using-macos-pkgbuild)
 * [Using setup.py](Building#using-setuppy)
 
 # Getting the source
@@ -48,7 +48,6 @@ To retrieve the source from the git repository make sure to install:
 * libtoolize
 * pkg-config
 
-
 To download and prepare the source for building run:
 ```
 git clone https://github.com/libyal/libpff.git
@@ -62,14 +61,14 @@ The source from the git repository will not work without synchronizing the libra
 ### Debian/Ubuntu
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
-sudo apt install autoconf automake autopoint libtool pkg-config
+sudo apt install git autoconf automake autopoint libtool pkg-config
 ```
 
-### Mac OS X
-On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
+### macOS
+On macOS the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
-sudo port install autoconf automake gettext libtool pkgconfig
+sudo port install git autoconf automake gettext libtool pkgconfig
 ```
 
 ### Microsoft Visual Studio
@@ -78,20 +77,19 @@ Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'
 git clone https://github.com/libyal/libpff.git
 cd libpff\
 .\synclibs.ps1
+.\synczlib.ps1
 .\autogen.ps1
 ```
-
-Check "appveyor.yml" to make sure there are additional PowerShell scripts you need to run.
 
 # Using GNU Compiler Collection (GCC)
 
 Before you build the libpff source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.
 
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
-* On a Mac OS X system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
+* On a macOS system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
 
 Also make sure to have the following dependencies including source headers installed:
-* zlib (optional but required for compressed image support)
+* zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 
 To build the libpff source code change into the source directory and run the following commands:
 ```
@@ -134,12 +132,18 @@ To make a static library add --enable-shared=no to configure, .e.g:
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
 
 * glibc
-* zlib (for compressed image support)
-
+* zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 
 To make static executables add --enable-static-executables=yes to configure, .e.g:
 ```
 ./configure --enable-static-executables=yes
+```
+
+Check if the executables can be run.
+
+Disable multi-thread support with `--enable-multi-threading-support=no` if you get an error similar to:
+```
+libcthreads_read_write_lock_grab_for_write: unable to lock read/write lock for write with error: Deadlock condition detected.
 ```
 
 ## Python-bindings
@@ -148,7 +152,7 @@ To compile the Python-bindings you'll need the Python development files.
 Make sure that on:
 
 * a Linux machine, you have python-dev (Debian-based) or python-devel (RedHat-based) installed.
-* a Mac OS X machine, XCode if you're using a different Python source tree see Mac OS X notes below.
+* a macOS machine, XCode if you're using a different Python source tree see macOS notes below.
 
 Adding --enable-python when running ./configure will enable the Python-bindings to be build.
 ```
@@ -162,13 +166,13 @@ If you want to use Cygwin to build libpff make sure to have the following packag
 * automake
 * binutils
 * gcc-core
-* gettext
+* gcc-g++
+* gettext-devel
 * libiconv
 * libtool
 * make
 * pkg-config
-* zlib-devel (optional but required for compressed image support)
-
+* zlib-devel (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
 ```
@@ -187,48 +191,13 @@ Make sure you use define LIBPFF_DLL_IMPORT before including <libpff.h>.
 To be able to use the DLL on other systems than the build system you'll also need to provide:
 
 * cygwin1.dll
-* cyggcc_s-1.dll
-* cygz.dll
 
-## Mac OS X
-### Universal binary
-With XCode you can build a Mac OS X universal binary to run on multiple architectures. The supported architectures and exact command differs per version of Mac OS X.
-
-#### Mac OS X 10.4
-E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.6
-E.g. on Mac OS X 10.6 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.7
-E.g. on Mac OS X 10.7 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
+## macOS
 ### libtoolize
 If you find that libtoolize is missing use glibtoolize instead.
 
 ### Python-bindings
-Mac OS X comes with multiple platform specific build Python versions. If you install a different version of Python on Mac OS X make sure that when building and running the Python-bindings you're using the correct version otherwise it will likely result in one of the following errors:
+macOS comes with multiple platform specific build Python versions. If you install a different version of Python on macOS make sure that when building and running the Python-bindings you're using the correct version otherwise it will likely result in one of the following errors:
 ```
 Fatal Python error: Interpreter not initialized (version mismatch?)
 ```
@@ -252,8 +221,7 @@ To build libpff on Sun Solaris make sure that /usr/ccs/bin and /usr/sfw/bin are 
 # Using Minimalist GNU for Windows (MinGW)
 To compile libpff using MinGW you'll need:
 * MinGW
-* MinGW build of zlib library and source headers (optional but required for compressed image support)
-
+* MinGW build of zlib library and source headers (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
 
 To build use:
 ```
@@ -389,7 +357,7 @@ You can create distribution package by running: "make dist".
 
 To compile libpff using Microsoft Visual Studio you'll need:
 
-* zlib (required for compressed image support)
+* zlib (for DEFLATE compression support)
 
 
 ## Verbose and debug output
@@ -407,7 +375,7 @@ Add the following definitions:
 ```
 
 ## zlib
-Download the latest zlib source distribution package including from the zlib project site: http://www.gzip.org/zlib/.
+Download the latest zlib source distribution package including from the zlib project site: https://zlib.net/.
 Extract the contents of the zlib source distribution package to the directory containing the libpff-```<version>``` directory.
 Normally the extracted zlib source directory will have a version number e.g. zlib-1.2.8, to remain version independent rename the directory to zlib.
 
@@ -472,14 +440,15 @@ These DLLs can be found in the same directory as libpff.dll.
 To build a 64-bit version of libpff with Microsoft Visual Studio
 express you'll need at least the 2010 version.
 
-### Microsoft Visual Studio 2010
+### Microsoft Visual Studio express 2010 and later
 First make sure to enabling 64-bit compilation support on Microsoft Visual
-Studio 2010 express. Since this can be a tedious process, some relevant links:
+Studio. For Visual Studio 2010 express this can be a tedious process, some
+relevant links:
 
 * http://msdn.microsoft.com/en-us/library/vstudio/9yb4317s(v=vs.100).aspx
 * http://support.microsoft.com/kb/2519277
 
-If you have set it up correctly the following should work:
+If you have set up Visual Studio correctly the following should work:
 
 Go to:
 ```
@@ -497,24 +466,27 @@ Additionally for every project change:
 Configuration Properties -> General -> Platform Toolset
 ```
 
-Into "Windows7.1SDK"
+Into "Windows7.1SDK" or equivalent.
+
+### msvscpp-convert script
 
 If you've Python installed on your Visual Studio build machine you can try
-running [msvscpp-convert](https://github.com/libyal/libyal/wiki/msvscpp-convert)
+running [msvscpp-convert](https://github.com/libyal/vstools/wiki/msvscpp-convert-script)
 to convert the Visual Studio 2008 solution files to 2010 format and add the x64
-settings for you.
+settings for you with the option `--extend-with-x64`.
 
 ```
-msvscpp-convert.py --to 2010 msvscpp\libpff.sln
+msvscpp-convert.py --extend-with-x64 --output-format 2010 msvscpp\libpff.sln
 ```
 
 This will create a subdirectory named vs2010 which contains the Visual Studio
 2010 solution files.
+
 # Using Debian package tools (DEB)
 
 To build libpff using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev python-all-dev python3-all-dev
+sudo apt install build-essential debhelper fakeroot autotools-dev zlib1g-dev python-dev python-setuptools python3-dev python3-setuptools
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -539,10 +511,21 @@ To install, e.g. the library:
 sudo dpkg -i libpff_<version>-1_<arch>.deb
 ```
 
+## Troubleshooting
+
+```
+dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream tarball' found at ../libpff-<version>.orig.tar.{bz2,gz,lzma,xz}
+```
+
+This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+```
+../libpff-<version>.orig.tar.gz
+```
+
 # Using RedHat package tools (RPM)
 To build libpff using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build zlib1g-dev python-devel python3-devel
+dnf install rpm-build zlib-devel python-devel python3-devel
 ```
 
 To build:
@@ -566,16 +549,18 @@ To install, e.g. the library:
 sudo rpm -ivh libpff-<version>-1.<arch>.rpm
 ```
 
-# Using Mac OS X pkgbuild
-pkgbuild can be used to create a Mac OS X package.
+# Using macOS pkgbuild
+pkgbuild can be used to create a macOS package.
 
 The following instructions show how to build libpff.pkg and libpff.dmg from the command line.
 
 First build libpff:
 ```
-./configure --prefix=/usr --enable-python --with-pyprefix
+./configure --prefix=/usr/local --enable-python --with-pyprefix
 make
 ```
+
+For System Integrity Protection "/usr/local" is used instead of "/usr".
 
 Next install the build files using DESTDIR
 ```
@@ -601,7 +586,7 @@ $PWD/tmp/
 If you are planning to distribute libpff.pkg make sure it contains a copy of LGPL license:
 ```
 mkdir -p $PWD/tmp/usr/share/doc/libpff
-cp AUTHORS COPYING NEWS README $PWD/tmp/usr/share/doc/libpff
+cp AUTHORS COPYING COPYING.LESSER NEWS README $PWD/tmp/usr/share/doc/libpff
 ```
 
 To create the package (directory):
