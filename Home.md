@@ -39,5 +39,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libpff/wiki/Building)
 * [Downloads](https://github.com/libyal/libpff/releases)
-* [Documentation](https://github.com/libyal/libpff/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libpff/tree/main/documentation)
 
