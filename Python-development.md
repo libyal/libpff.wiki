@@ -33,9 +33,9 @@ pff_file.open("Archive.pst")
 pff_file.close()
 ```
 
-The explicit call to pff_file.close() is not required.
+The explicit call to pff_file.close() is not required. Close only must be called once all operations on the file have been completed.
 
-# Open file using a file-like object
+## Open file using a file-like object
 
 ```
 file_object = open("Archive.pst", "rb")
@@ -47,7 +47,7 @@ pff_file.open_file_object(file_object)
 pff_file.close()
 ```
 
-The explicit call to pff_file.close() is not required.
+The explicit call to pff_file.close() is not required. Close only must be called once all operations on the file have been completed.
 
 # Items
 A pypff.item is the base object for the different kind of items stored in the PFF file.
